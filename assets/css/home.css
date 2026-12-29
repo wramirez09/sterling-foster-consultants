@@ -117,7 +117,7 @@ body{margin:0;background:var(--paper)}
 .who{padding-block:var(--band)}
 .who .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:start}
 .slot{border:2px dashed var(--muted);background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(20,25,28,.045) 14px 15px);color:var(--muted);display:flex;align-items:flex-end;padding:24px;font-size:.9375rem;line-height:1.5}
-.portrait{aspect-ratio:4/5}
+.sf .portrait{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
 .who .lead{margin-top:28px}
 .creds{margin-top:44px!important;border-top:2px solid var(--ink)}
 .creds div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -207,7 +207,7 @@ body{margin:0;background:var(--paper)}
   .run .hold{position:relative;top:0;height:clamp(340px,90vw,480px);min-height:0}
   .run h2{padding-bottom:32px}
   .run ol{padding-left:var(--gut)}
-  .portrait{aspect-ratio:4/3}
+  .sf .portrait{aspect-ratio:8/7}
   .block{grid-template-columns:1fr 1fr}
   .block>*:first-child,.block>*:last-child{grid-column:1/-1}
   .block>*{border-left:0;border-top:1px solid var(--ink)}
