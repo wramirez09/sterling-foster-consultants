@@ -41,7 +41,7 @@ form.addEventListener("submit", async (e) => {
     });
     if (!res.ok) throw new Error(res.status);
     form.reset();
-    note.textContent = "Sent. Sterling will contact you to set up a call.";
+    note.textContent = "Sent. We’ll contact you to set up a call.";
   } catch {
     note.textContent =
       "That didn't send. Your message is still here: try again, or call (847) 704-0221.";
