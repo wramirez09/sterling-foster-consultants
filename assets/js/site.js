@@ -25,7 +25,13 @@ document.addEventListener("keydown", (e) => e.key === "Escape" && (menu.open = f
 
 // Send in place. Without JS the form posts normally to the same address.
 const form = document.querySelector("#consultation-form");
-form.addEventListener("submit", async (e) => {
+const params = new URLSearchParams(location.search);
+if (form && params.get("sent") === "true")
+  form.querySelector(".say-back").textContent = "Sent. We’ll contact you to set up a call.";
+// Service pages link here with ?about=…, so the form opens on the right topic.
+const topic = form?.querySelector(`option[data-topic="${CSS.escape(params.get("about") ?? "")}"]`);
+if (topic) topic.selected = true;
+form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const button = form.querySelector("button");
   const note = form.querySelector(".say-back");
@@ -41,10 +47,10 @@ form.addEventListener("submit", async (e) => {
     });
     if (!res.ok) throw new Error(res.status);
     form.reset();
-    note.textContent = "Sent. Sterling will contact you to set up a call.";
+    note.textContent = "Sent. We’ll contact you to set up a call.";
   } catch {
     note.textContent =
-      "That didn't send. Your message is still here: try again, or call (847) 704-0221.";
+      "That didn’t send. Your message is still here: try again, or call (847) 704-0221.";
   } finally {
     button.disabled = false;
     button.textContent = label;
