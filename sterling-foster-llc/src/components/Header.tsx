@@ -46,7 +46,7 @@ export function Header() {
           <div className="content">
             <div className="header-left">
               <Link to="/" className="thumbnail">
-                <Img src="/images/logo/sf_logo.webp" alt="Sterling Foster Consulting home" priority />
+                <Img src="/images/logo/sf_logo.webp" alt="Sterling Foster Consulting home" loading="eager" />
               </Link>
               <nav className="nav-area" aria-label="Main">
                 <ul>
@@ -123,7 +123,7 @@ export function Header() {
                 aria-controls="side-bar"
                 onClick={() => setMenuOpen(true)}
               >
-                <Img className="menu-dark" src="/images/icons/menu.webp" alt="" priority />
+                <Img className="menu-dark" src="/images/icons/menu.webp" alt="" loading="eager" />
               </button>
             </div>
           </div>

@@ -15,6 +15,8 @@ export const Route = createFileRoute('/')({
       description:
         'Sterling Foster Consulting – Expert quality management consulting for manufacturers and regulated organizations. Specializing in quality, documentation, corrective action, and manufacturing quality support.',
       path: '/',
+      // Same file as .rts-banner-area-two in theme.css.
+      heroImage: '/images/banner/slider-banner.webp',
     }),
   component: HomePage,
 })

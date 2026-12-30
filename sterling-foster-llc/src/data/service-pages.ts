@@ -11,7 +11,10 @@ export type ServiceBlock =
 
 export type ServicePage = {
   slug: string
+  /** Short name, used in menus. */
   title: string
+  /** Page headline and browser/search title. */
+  heading: string
   description: string
   hero: {
     variant: 'audit' | 'documents' | 'machining' | 'quality'
@@ -33,6 +36,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'internal-audits',
     title: 'Internal Audits',
+    heading: 'ISO 9001 Internal Audit Services',
     description: 'Sterling Foster Consulting provides expert internal audit services for quality management systems, helping manufacturers identify gaps and drive continual improvement in regulated environments.',
     hero: {
       variant: 'audit',
@@ -207,6 +211,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'documentation',
     title: 'Documentation',
+    heading: 'QMS Documentation Consulting',
     description: 'Quality Documentation services from Sterling Foster Consulting. Strengthen your documentation systems, improve record management, and enhance compliance documentation for regulated manufacturing environments.',
     hero: {
       variant: 'documents',
@@ -366,6 +371,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'corrective-action',
     title: 'Corrective Action',
+    heading: 'Corrective Action & Root Cause Consulting',
     description: 'Expert corrective action support from Sterling Foster Consulting. Strengthen your CAPA process, address root causes, and prevent recurrence in quality management systems.',
     hero: {
       variant: 'machining',
@@ -523,6 +529,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'quality',
     title: 'Quality',
+    heading: 'ISO 9001 Audit Readiness Consulting',
     description: 'Quality Management services from Sterling Foster Consulting. Strengthen your quality management systems, enhance compliance, and drive operational excellence in regulated manufacturing environments.',
     hero: {
       variant: 'quality',
@@ -672,6 +679,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'quality-support',
     title: 'Quality Support',
+    heading: 'Manufacturing Quality Support Services',
     description: 'Manufacturing quality support from Sterling Foster Consulting. On-site and remote quality consulting to help manufacturers maintain compliance and drive operational excellence.',
     hero: {
       variant: 'quality',

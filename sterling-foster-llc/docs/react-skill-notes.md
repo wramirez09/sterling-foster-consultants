@@ -29,6 +29,14 @@ Collected while rebuilding a static jQuery/Bootstrap template site as a TanStack
 - Keep Vitest in its own `vitest.config.ts` so tests don't run the Start plugin.
 - `typescript-eslint` 8.79 requires TypeScript below 6.1. Check peer ranges before taking the latest major.
 
+## SEO on a prerendered site
+
+- Start's sitemap uses the build date for any page without `sitemap.lastmod`. List pages with real content dates in `pages`.
+- A hero set as a CSS `background-image` is only found after the CSS loads. Preload it from the route's `head()`, and save `fetchPriority="high"` for that one image; icons and decoration shouldn't compete with it.
+- Keep the short menu label and the page headline as separate fields. "Quality" works in a menu but says little as a page title.
+- Build structured data from the same contact object the page displays.
+- 404 handling depends on the host. Cloudflare Pages serves `404.html` automatically; Workers needs `not_found_handling: "404-page"`.
+
 ## Hydration-safe patterns
 
 - Render the final state on the server; animate only after mount. Hide scroll-reveal content from an effect, and only if it is below the fold, so the page reads fine without JavaScript.

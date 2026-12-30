@@ -7,6 +7,14 @@ import type { ServicePage as ServicePageData } from '@/data/service-pages'
 import { services } from '@/data/services'
 import { seo } from '@/lib/seo'
 
+/** Preloaded. Same files as the matching .banner-inner-* backgrounds in theme.css. */
+const heroImages: Record<ServicePageData['hero']['variant'], string> = {
+  audit: '/images/banner/audit.webp',
+  documents: '/images/banner/auditR.webp',
+  machining: '/images/banner/screw2.webp',
+  quality: '/images/banner/auditR.webp',
+}
+
 export const Route = createFileRoute('/_inner/$slug')({
   loader: async ({ params }) => {
     // Imported here to keep the page copy out of the main bundle.
@@ -18,9 +26,10 @@ export const Route = createFileRoute('/_inner/$slug')({
   head: ({ loaderData }) =>
     loaderData
       ? seo({
-          title: `${loaderData.title} - Sterling Foster Consulting`,
+          title: `${loaderData.heading} - Sterling Foster Consulting`,
           description: loaderData.description,
           path: `/${loaderData.slug}`,
+          heroImage: heroImages[loaderData.hero.variant],
         })
       : { meta: [{ title: 'Page Not Found - Sterling Foster Consulting' }, { name: 'robots', content: 'noindex' }] },
   component: ServicePage,
@@ -48,7 +57,7 @@ function ServicePage() {
                 <div className={style.panel === 'hero-panel-light' ? 'col-lg-6' : 'col-lg-12'}>
                   <div className={`title-area-left ${style.panel}`}>
                     <span className="bg-title">{hero.eyebrow}</span>
-                    <h1 className="title">{service.title}</h1>
+                    <h1 className="title">{service.heading}</h1>
                     <p className="disc">{hero.text}</p>
                   </div>
                 </div>
@@ -64,7 +73,7 @@ function ServicePage() {
             <div className={sidebar ? 'col-xl-8' : 'col-lg-8 offset-lg-2'}>
               <div className={`service-details-left-area${sidebar ? '' : ' mt--0 rts-section-gapTop'}`}>
                 {service.image && (
-                  <div className="thumbnail"><Img {...service.image} priority /></div>
+                  <div className="thumbnail"><Img {...service.image} loading="eager" /></div>
                 )}
                 <ServiceBlocks blocks={service.blocks} />
               </div>

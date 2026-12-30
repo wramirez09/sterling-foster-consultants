@@ -51,9 +51,9 @@ export function PageBanner({
         </div>
       </div>
       <div className="shape-area">
-        <Img className="one" src="/images/about/shape/01.webp" alt="" priority />
-        <Img className="two" src="/images/about/shape/02.webp" alt="" priority />
-        <Img className="three" src="/images/about/shape/03.webp" alt="" priority />
+        <Img className="one" src="/images/about/shape/01.webp" alt="" />
+        <Img className="two" src="/images/about/shape/02.webp" alt="" />
+        <Img className="three" src="/images/about/shape/03.webp" alt="" />
       </div>
     </div>
   )

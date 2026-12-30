@@ -106,6 +106,20 @@ button.progress-wrap,
 .hero-panel-dark > .title { width: fit-content; }
 .hero-panel-dark > .title, .hero-panel-dark > .disc { background: #000; padding: 16px; }
 
+/* Let service banners grow with their text. The photo below overlaps the banner
+   by 80px, so the bottom padding keeps the text clear of it. */
+.banner-inner-service-audit,
+.banner-inner-service-details-screw,
+.banner-inner-service-details-1 { height: auto; min-height: 477px; padding: 40px 0 110px; }
+.banner-inner-service-details-1.large-height { height: auto; min-height: 608px; padding: 40px 0; }
+@media (max-width: 991px) {
+  .banner-inner-service-details-1.large-height .title-area-left { padding: 70px 60px; }
+}
+@media (max-width: 575px) {
+  .banner-inner-service-details-1 .title { font-size: 32px; }
+  .banner-inner-service-details-1.large-height .title-area-left { padding: 40px 28px; }
+}
+
 .approach-card { padding: 40px 30px !important; }
 .mt--15 { margin-top: 15px; }
 

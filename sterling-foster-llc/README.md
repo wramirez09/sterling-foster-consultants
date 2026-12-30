@@ -33,8 +33,18 @@ npm run lint
 | `src/styles/theme.css`, `bootstrap.css` | Ported from the previous site and reduced to the rules in use, so other Bootstrap or theme classes will not work |
 | `src/data/image-sizes.json` | Dimensions used by `<Img>`; add an entry when adding an image |
 
-To add a service, add an entry with the same `slug` to both service data files.
+To add a service, add an entry with the same `slug` to both service data files and a date to `src/data/page-dates.ts`. When a page's copy changes, update its date there; the sitemap uses it.
+
+Links shared on social media show `public/og-image.jpg`.
 
 ## Deploying
 
-Publish `dist/client` to any static host that serves `about.html` at `/about` and `404.html` for unknown URLs (Cloudflare does both by default). The server bundle in `dist/server` is only used for prerendering.
+Publish `dist/client` to any static host that serves `about.html` at `/about` and `404.html` for unknown URLs with a 404 status. Cloudflare Pages does both by default. Cloudflare Workers needs this in its Wrangler config:
+
+```jsonc
+"assets": { "directory": "./dist/client", "not_found_handling": "404-page" }
+```
+
+Don't enable a single-page-app fallback: unknown URLs would return 200. To check after deploying, `curl -I https://sterlingfoster.co/does-not-exist` should say 404.
+
+The server bundle in `dist/server` is only used for prerendering.
